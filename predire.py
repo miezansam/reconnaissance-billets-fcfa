@@ -20,6 +20,13 @@ TAILLE_IMAGE = (224, 224)
 SEUIL = 0.70
 
 
+def charger_modele():
+    modele = tf.keras.models.load_model(MODELE)
+    with open(CLASSES) as f:
+        classes = json.load(f)
+    return modele, classes
+
+
 def charger_image(chemin):
     img = Image.open(chemin)
     img = ImageOps.exif_transpose(img)
@@ -27,6 +34,19 @@ def charger_image(chemin):
     tableau = np.array(img, dtype="float32")
     tableau = tf.image.resize_with_pad(tableau, TAILLE_IMAGE[0], TAILLE_IMAGE[1])
     return tf.expand_dims(tableau, 0)
+
+
+def predire(modele, classes, chemin):
+    probas = modele.predict(charger_image(chemin), verbose=0)[0]
+    indice = int(np.argmax(probas))
+    confiance = float(probas[indice])
+
+    if confiance < SEUIL:
+        message = f"Reprends la photo (confiance trop faible : {confiance:.0%})"
+    else:
+        valeur = f"{int(classes[indice]):,}".replace(",", " ")
+        message = f"Billet de {valeur} F (confiance : {confiance:.0%})"
+    return message, probas
 
 
 def main():
@@ -39,19 +59,9 @@ def main():
         print(f"Fichier introuvable : {chemin}")
         sys.exit(1)
 
-    modele = tf.keras.models.load_model(MODELE)
-    with open(CLASSES) as f:
-        classes = json.load(f)
-
-    probas = modele.predict(charger_image(chemin), verbose=0)[0]
-    indice = int(np.argmax(probas))
-    confiance = float(probas[indice])
-
-    if confiance < SEUIL:
-        print(f"Reprends la photo (confiance trop faible : {confiance:.0%})")
-    else:
-        valeur = f"{int(classes[indice]):,}".replace(",", " ")
-        print(f"Billet de {valeur} F (confiance : {confiance:.0%})")
+    modele, classes = charger_modele()
+    message, _ = predire(modele, classes, chemin)
+    print(message)
 
 
 if __name__ == "__main__":

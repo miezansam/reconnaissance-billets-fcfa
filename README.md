@@ -45,6 +45,8 @@ Le script accepte les photos JPEG, PNG et HEIC (format de l'iPhone).
 
 **Page web (bonus) :**
 
+![Page web Gradio](results/page_gradio.png)
+
 ```
 python app.py
 ```
