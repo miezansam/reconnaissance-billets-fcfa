@@ -25,6 +25,7 @@ demo = gr.Interface(
     ],
     title="Reconnaissance de billets FCFA",
     description="Dépose ou prends la photo d'un billet BCEAO (500, 1 000, 2 000, 5 000 ou 10 000 F).",
+    flagging_mode="never",
 )
 
 if __name__ == "__main__":

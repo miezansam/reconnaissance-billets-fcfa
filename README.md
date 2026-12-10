@@ -16,6 +16,8 @@ Je l'ai réalisé dans le cadre du test pratique de recrutement des stagiaires I
 
 Le projet a été développé avec **Python 3.12** sous Windows. TensorFlow ne prend pas encore officiellement en charge Python 3.14.
 
+Le projet a aussi été testé avec succès sur une installation neuve sous Linux avec Python 3.13.
+
 ```
 git clone https://github.com/miezansam/reconnaissance-billets-fcfa.git
 cd reconnaissance-billets-fcfa
