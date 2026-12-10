@@ -1,12 +1,13 @@
+import sys
+
 from pathlib import Path
 from PIL import Image, ImageOps
 from pillow_heif import register_heif_opener
 
 register_heif_opener()
-
-dossier_entree = Path("data_raw")
-dossier_sortie = Path("data_jpg")
-dossier_sortie.mkdir(exist_ok=True)
+dossier_entree = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data_raw")
+dossier_sortie = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("data_jpg")
+dossier_sortie.mkdir(parents=True, exist_ok=True)
 
 extensions = {".heic", ".jpg", ".jpeg", ".png"}
 compteur = 0
