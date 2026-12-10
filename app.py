@@ -18,7 +18,7 @@ def reconnaitre(chemin):
 
 demo = gr.Interface(
     fn=reconnaitre,
-    inputs=gr.Image(type="filepath", sources=["upload", "webcam"], label="Photo du billet"),
+    inputs=gr.Image(type="filepath", sources=["upload", "webcam"], label="Photo du billet", webcam_options=gr.WebcamOptions(mirror=False)),
     outputs=[
         gr.Textbox(label="Résultat"),
         gr.Label(num_top_classes=5, label="Probabilités par billet"),
